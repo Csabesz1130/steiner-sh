@@ -30,6 +30,8 @@ steiner slice  project.stnr "why does the preflight drop the allowed origin"
 | remote `.stnr` over HTTP Range | | yes |
 | binaries, model graphs, traces in one graph | | yes |
 
+**Paid plans are not on sale yet.** No licence server is live, so `steiner login` has nothing to talk to and the paid column cannot be unlocked today. The free tier is complete as described.
+
 Paid plans: Pro (everything in the right-hand column for one developer or bot) and Team (Pro plus the multi-agent swarm and the training gym). The licence check is offline and client-side. It keeps honest users honest; it is not a security boundary.
 
 ## What has been measured, on real repositories
