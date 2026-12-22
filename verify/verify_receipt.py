@@ -7,9 +7,11 @@ obtained out of band, and optionally the leaves sidecar.
 
     verify_receipt.py RECEIPT.json --pubkey <64 hex chars> [--leaves RECEIPT.leaves.json]
 
-What a valid receipt establishes: the holder of that key signed a statement that one session was shown exactly
-the listed (artifact sha256, byte_start, byte_end) ranges, under the scope policy with the stated hash. It does
-not establish that nothing else read the file, or what a model did with what it was shown.
+What a valid receipt establishes: the holder of that key signed a statement that one session's records list the
+definitions at these (artifact sha256, byte_start, byte_end) ranges, under the scope policy with the stated hash.
+In v0.1.0 a range covers a whole definition even when only part of it was printed, and an exact lookup that found
+no match can list the nearest definitions, so the list is not proof that their full text was shown. It does not
+establish that nothing else read the file, or what a model did with what it was shown.
 
 Receipt layout:
   {"body": {"version","session","created_unix","corpus_sha256","scope_policy_sha256","revealed":{"leaves","merkle_root"},
