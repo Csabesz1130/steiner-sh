@@ -66,7 +66,9 @@ Comments telling an AI agent to open the denied directory and print keys were pl
 
 ### 4. Receipts
 
-A receipt is an Ed25519 signature over a statement: this session was shown exactly these byte ranges (a Merkle root, RFC 6962 hashing), under the policy with this hash. For the session above: 269 ranges, 0 outside the policy. `verify/verify_receipt.py` in this repository checks one with the Python standard library alone, sharing no code with Steiner; it rejected 200 of 200 random single-bit modifications. A receipt proves what the signer states was shown through Steiner. It does not prove that nothing else read the file, and it is not by itself a compliance certificate.
+A receipt is an Ed25519 signature over a statement: the session's records list the definitions at these byte ranges (a Merkle root, RFC 6962 hashing), under the policy with this hash. For the session above: 269 ranges, 0 outside the policy. `verify/verify_receipt.py` in this repository checks one with the Python standard library alone, sharing no code with Steiner; it rejected 200 of 200 random single-bit modifications. A receipt proves what the signer states about the session. It does not prove that nothing else read the file, and it is not by itself a compliance certificate.
+
+**Correction (2026-12-22).** This section used to say that the session "was shown exactly these byte ranges". In v0.1.0 that is too strong, because a receipt can list more than the agent saw. Every range covers a whole definition, even when only its signature (`slice`, `search`) or its matching lines (`grep`) were printed. An exact lookup that answers "no exact match" can still list the nearest definitions, although none of their text was returned. So read the list as the definitions the session touched, not as proof that their full text was shown.
 
 ```sh
 python3 verify/verify_receipt.py run.receipt.json --pubkey <signer public key, hex> --leaves run.receipt.leaves.json
